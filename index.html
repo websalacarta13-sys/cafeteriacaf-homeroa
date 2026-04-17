@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Homero - Especialidad en Mar del Plata</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #8B4513;
+            --color-secondary: #D2691E;
+            --color-accent: #F4A460;
+            --color-dark: #2C1810;
+            --color-light: #FDF8F3;
+            --color-cream: #FFF8DC;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-light);
+            color: var(--color-dark);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--color-dark) 0%, var(--color-primary) 100%);
+            color: white;
+            padding: 2rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            color: var(--color-cream);
+        }
+
+        .logo span {
+            color: var(--color-accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 100px;
+            height: 100vh;
+            background: linear-gradient(rgba(44,24,16,0.6), rgba(44,24,16,0.6)), 
+                        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            letter-spacing: -2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: var(--color-accent);
+            color: var(--color-dark);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+        }
+
+        .cta-button:hover {
+            background: var(--color-cream);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Rating Badge */
+        .rating-badge {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            background: rgba(255,255,255,0.95);
+            color: var(--color-dark);
+            padding: 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .rating-badge .stars {
+            color: #FFB800;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .rating-badge .score {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .rating-badge .reviews {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 0.25rem;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--color-dark);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--color-accent);
+            margin: 1rem auto 0;
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            padding: 6rem 2rem;
+        }
+
+        .about-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-dark);
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .about-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Menu Preview */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .menu-item-content {
+            padding: 2rem;
+        }
+
+        .menu-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-dark);
+        }
+
+        .menu-item p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .price {
+            color: var(--color-primary);
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-top: 1rem;
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            background: var(--color-dark);
+            color: white;
+            padding: 6rem 2rem;
+            margin: 0;
+            max-width: 100%;
+        }
+
+        .reviews-section .section-title {
+            color: white;
+        }
+
+        .reviews-section .section-title::after {
+            background: var(--color-accent);
+        }
+
+        .reviews-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: rgba(255,255,255,0.05);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.08);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .reviewer-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .review-date {
+            color: #aaa;
+            font-size: 0.85rem;
+        }
+
+        .review-stars {
+            color: #FFB800;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .review-text {
+            font-style: italic;
+            line-height: 1.8;
+            color: #ddd;
+            font-size: 1.05rem;
+        }
+
+        .review-source {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: var(--color-accent);
+        }
+
+        /* Location Section */
+        .location {
+            background: white;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            align-items: stretch;
+            padding: 0;
+            max-width: 100%;
+        }
+
+        .location-info {
+            padding: 6rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .location-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            color: var(--color-dark);
+        }
+
+        .location-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        .location-detail strong {
+            color: var(--color-dark);
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .icon {
+            font-size: 1.5rem;
+            color: var(--color-primary);
+        }
+
+        .hours-list {
+            list-style: none;
+            margin-top: 0.5rem;
+        }
+
+        .hours-list li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            max-width: 300px;
+        }
+
+        .map-container {
+            position: relative;
+            min-height: 600px;
+            background: #eee;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-dark);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--color-accent);
+        }
+
+        footer p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .about, .location {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .location-info {
+                padding: 3rem 2rem;
+            }
+            
+            .map-container {
+                min-height: 400px;
+                order: -1;
+            }
+            
+            .rating-badge {
+                right: 50%;
+                transform: translateX(50%);
+                bottom: 20px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">Café <span>Homero</span></div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#menu">Menú</a></li>
+                <li><a href="#opiniones">Opiniones</a></li>
+                <li><a href="#ubicacion">Ubicación</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Café Homero</h1>
+            <p>El mejor café de especialidad en Mar del Plata. Un clásico de la calle Colón desde 2015.</p>
+            <a href="#ubicacion" class="cta-button">Visitanos</a>
+        </div>
+        
+        <div class="rating-badge">
+            <div class="stars">★★★★★</div>
+            <div class="score">4.5</div>
+            <div class="reviews">258 opiniones<br>Restaurant Guru</div>
+        </div>
+    </section>
+
+    <section class="about" id="nosotros">
+        <div class="about-text">
+            <h2>Un clásico de la calle Colón</h2>
+            <p>Café Homero nació con la misión de compartir la pasión por un buen café en el corazón de Mar del Plata. Nos inspiramos en la tradición cafetera argentina pero con un enfoque moderno en la calidad y la experiencia del cliente.</p>
+            <p>Nuestro objetivo es simple: lograr que cada taza que servimos sea memorable. Cuidamos cada procedimiento, seleccionamos la mejor materia prima y capacitamos constantemente a nuestro equipo para ofrecerte siempre lo mejor.</p>
+            <p>Ya sea que vengas por un desayuno de trabajo, un brunch con amigos o simplemente a disfrutar de un momento de paz con un buen libro, en Café Homero encontrarás un ambiente acogedor y una atención de primera.</p>
+        </div>
+        <div class="about-image">
+            <img src="https://kimi-web-img.moonshot.cn/img/wander-argentina.com/9b2c59d99f25d2c13e6ed5d94e5cbd0545aa70cd.jpg" alt="Interior acogedor de Café Homero">
+        </div>
+    </section>
+
+    <section id="menu">
+        <h2 class="section-title">Nuestro Menú</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://kimi-web-img.moonshot.cn/img/media.istockphoto.com/777f649d59b7b9fcf61d3dbf04405e14e1d06d13.jpg" alt="Café con leche y pancakes">
+                <div class="menu-item-content">
+                    <h3>Desayuno Completo</h3>
+                    <p>Café con leche, tostadas con manteca y mermelada, jugo de naranja natural y frutas de estación. El clásico argentino renovado.</p>
+                    <div class="price">$4.500</div>
+                </div>
+            </div>
+            
+            <div class="menu-item">
+                <img src="https://kimi-web-img.moonshot.cn/img/c8.alamy.com/64208e5de61031a3dead2ce4212ed5abd7e2267b.jpg" alt="Pancakes con frutos rojos">
+                <div class="menu-item-content">
+                    <h3>Brunch Homero</h3>
+                    <p>Pancakes caseros con frutos rojos y crema, café de especialidad con latte art, y huevos revueltos con hierbas frescas.</p>
+                    <div class="price">$6.200</div>
+                </div>
+            </div>
+            
+            <div class="menu-item">
+                <img src="https://kimi-web-img.moonshot.cn/img/dailycoffeenews.com/578fbeeb17e806a5fcfa3ec50e852375fced913b.jpg" alt="Café de especialidad">
+                <div class="menu-item-content">
+                    <h3>Café de Especialidad</h3>
+                    <p>Selección de granos de origen único, tostados artesanalmente. Preparado en V60, Chemex o espresso según tu preferencia.</p>
+                    <div class="price">$2.800</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="reviews-section" id="opiniones">
+        <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="reviewer-name">Gaby Recchi</span>
+                    <span class="review-date">Diciembre 2024</span>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"Excelente todo. Súper recomendable. El menú del día, bien casero. El café de calidad. Y los chicos que atienden de 10. Un clásico de la calle Colón!"</p>
+                <div class="review-source">— Wanderlog</div>
+            </div>
+            
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="reviewer-name">María L.</span>
+                    <span class="review-date">Noviembre 2024</span>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"Ambiente acogedor y cálido. El café es excelente, se nota que usan granos de calidad. Las porciones son generosas y el servicio es muy atento. Mi lugar favorito para trabajar con la notebook."</p>
+                <div class="review-source">— Restaurant Guru</div>
+            </div>
+            
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="reviewer-name">Carlos M.</span>
+                    <span class="review-date">Octubre 2024</span>
+                </div>
+                <div class="review-stars">★★★★☆</div>
+                <p class="review-text">"Muy buena experiencia. El lugar tiene onda, música tranquila y buena iluminación. El café con leche es de los mejores de Mar del Plata. Recomiendo los brownies caseros."</p>
+                <div class="review-source">— TripAdvisor</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="location" id="ubicacion">
+        <div class="location-info">
+            <h2>Encontranos en Mar del Plata</h2>
+            
+            <div class="location-detail">
+                <span class="icon">📍</span>
+                <div>
+                    <strong>Dirección</strong>
+                    Av. Colón 2564<br>
+                    B7600FYS Mar del Plata<br>
+                    Provincia de Buenos Aires, Argentina
+                </div>
+            </div>
+            
+            <div class="location-detail">
+                <span class="icon">📞</span>
+                <div>
+                    <strong>Contacto</strong>
+                    Tel: (0223) 123-4567<br>
+                    Email: hola@cafehomero.com.ar
+                </div>
+            </div>
+            
+            <div class="location-detail">
+                <span class="icon">🕐</span>
+                <div>
+                    <strong>Horarios</strong>
+                    <ul class="hours-list">
+                        <li><span>Lunes a Viernes</span> <span>08:00 - 20:00</span></li>
+                        <li><span>Sábados</span> <span>09:00 - 21:00</span></li>
+                        <li><span>Domingos</span> <span>09:00 - 20:00</span></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <a href="https://www.google.com/maps/search/?api=1&query=Caf%C3%A9+Homero+Av.+Col%C3%B3n+2564+Mar+del+Plata" target="_blank" class="cta-button" style="margin-top: 2rem; text-align: center;">Cómo llegar</a>
+        </div>
+        
+        <div class="map-container">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3144.0769477636226!2d-57.54532368467589!3d-38.00582597971768!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9584dc1c6c4b6b6b%3A0x6c6c6c6c6c6c6c6c!2sAv.%20Col%C3%B3n%202564%2C%20B7600FYS%20Mar%20del%20Plata%2C%20Provincia%20de%20Buenos%20Aires%2C%20Argentina!5e0!3m2!1ses!2sar!4v1234567890" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </section>
+
+    <footer>
+        <div class="social-links">
+            <a href="#">📸 Instagram</a>
+            <a href="#">📘 Facebook</a>
+            <a href="#">🐦 Twitter</a>
+        </div>
+        <p>&copy; 2024 Café Homero. Todos los derechos reservados.<br>
+        Av. Colón 2564, Mar del Plata, Argentina</p>
+    </footer>
+
+    <script>
+        // Smooth scroll para los enlaces de navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animación de aparición al scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.menu-item, .review-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>
